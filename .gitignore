@@ -1,0 +1,59 @@
+# Data never enters this repository: measurement DBs, trained models, datasets, run outputs and
+# logs live under ${DEEPTUNER_DATA}. These patterns catch a stray copy.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.pth
+*.pt
+*.csr
+*.mtx
+nohup*.out
+deeptuner/data/
+deeptuner/waco/trained_cost_models/
+deeptuner/sparsetir/trained_cost_models*/
+logs/
+runs/
+
+# Build products. TACO and the WACO binaries are built per host: the binaries fix their
+# thread count at compile time.
+deeptuner/systems/waco/executables/
+deeptuner/systems/waco/code_generator/spmm
+deeptuner/systems/waco/code_generator/sddmm
+deeptuner/systems/waco/code_generator/spmv
+deeptuner/systems/waco/code_generator/taco/build/
+deeptuner/systems/waco/hnswlib/build/
+deeptuner/systems/waco/hnswlib/tmp/
+deeptuner/systems/waco/hnswlib/*.egg-info/
+taco_kernel.c
+taco_kernel.so
+taco_kernel.*
+
+# Weights the HNSW selector exports at run time (WACO_HOME/hnswlib/WACO_COSTMODEL/).
+deeptuner/systems/waco/hnswlib/WACO_COSTMODEL/*
+!deeptuner/systems/waco/hnswlib/WACO_COSTMODEL/.placeholder
+deeptuner/systems/waco/hnswlib/spmm/
+deeptuner/systems/waco/hnswlib/sddmm/
+
+# Python, editors, OS
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.env
+.nfs*
+tmp_*.txt
+trainlog.txt
+opentuner.log

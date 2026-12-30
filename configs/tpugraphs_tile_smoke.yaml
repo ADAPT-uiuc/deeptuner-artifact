@@ -1,0 +1,40 @@
+# Two rounds of the DT-I rule on a small slice, on the CPU; make the slice with systems/tpugraphs/make_slice.py.
+system:
+  name: tpugraphs
+
+tpugraphs:
+  paths:
+    train_dir: ${TPUGRAPHS_DATA}/tile/smoke/train
+    val_dir: ${TPUGRAPHS_DATA}/tile/smoke/valid
+    test_dir: ${TPUGRAPHS_DATA}/tile/smoke/test
+    output: ${DEEPTUNER_RUNS}/tpugraphs/smoke
+  training:
+    epochs: 2
+    lr: 0.001
+    device: cpu
+    seed: 42
+    mini_epochs: 1
+    accumulation_steps: 128
+    grad_clip: 1.0
+    list_mle_weight: 1.0
+    mse_weight: 0.02
+    pairwise_hinge_weight: 0.0
+    graph_batch_size: 16
+    use_compile: false
+    skew_threshold: 1.0
+    eval_topks: null        # 1 5 10
+  selection:
+    selector: hnsw
+    k_exploit: 10
+    k_explore: 5
+    epsilon_start: 1.0
+    epsilon_end: 0.1
+    epsilon_decay_epochs: 20
+    ucb_c: 1.0
+    sa_t_start: 1.0
+    sa_t_end: 0.01
+    sa_decay_epochs: 50
+    sa_n_proposals: 5
+    hnsw_m: 16
+    hnsw_ef_construction: 200
+    hnsw_ef_query: 50

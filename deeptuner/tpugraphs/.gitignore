@@ -1,0 +1,15 @@
+data
+checkpoints*
+log*
+!log_utils.py
+plots
+*.csv
+train_queue/
+__pycache__/
+*.so
+*.egg-info/
+hnswlib/build/
+hnswlib/tmp/
+TPUGRAPHS_COSTMODEL*/
+pretrained/_all/
+pretrained/**/*.pth

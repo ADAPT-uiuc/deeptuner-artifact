@@ -1,0 +1,21 @@
+# The SparseTIR GPU stack in a container: the same env and source build as build_sparsetir.sh.
+# Not built or tested; the supported path is the script on the host.
+#   docker build -f ae/env/Dockerfile.sparsetir -t sparsetir-stack .
+#   docker run --rm --gpus all sparsetir-stack
+FROM nvidia/cuda:11.6.2-base-ubuntu20.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL -o /tmp/miniforge.sh \
+        https://github.com/conda-forge/miniforge/releases/download/24.3.0-0/Miniforge3-24.3.0-0-Linux-x86_64.sh \
+    && bash /tmp/miniforge.sh -b -p /opt/conda \
+    && rm /tmp/miniforge.sh
+
+COPY ae/env/build_sparsetir.sh ae/env/check_sparsetir.sh ae/env/sparsetir.explicit.txt ae/env/sparsetir-pip.txt /opt/recipe/
+
+RUN CONDA_EXE=/opt/conda/bin/conda /opt/recipe/build_sparsetir.sh /opt/sparsetir \
+    && /opt/conda/bin/conda clean -a -y
+
+ENV SPARSETIR_PYTHON=/opt/sparsetir/env/bin/python
+CMD ["/opt/recipe/check_sparsetir.sh", "/opt/sparsetir"]

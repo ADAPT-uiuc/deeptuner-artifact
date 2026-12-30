@@ -1,0 +1,76 @@
+# waco-spmm baseline: the full-data training config; tier 3 times its labels on this machine
+system:
+  name: waco
+  timeout_sec: 360
+  per_schedule_timeout_ms: 3000
+  env:
+    WACO_HOME: ''
+waco:
+  program: spmm
+  dataset:
+    path: ${AE_DATA}/matrices
+    format: csr
+  training_data:
+    path: ${AE_DATA}/lists/92be00740fac
+    train_list: train.txt
+    validation_list: validation.txt
+    test_list: test.txt
+    total_list: total.txt
+    headers: ${AE_DATA}/lists/92be00740fac/headers.tsv
+  testing:
+    topk_execute: 10
+  training:
+    num_epochs: 80
+    batch_size: 32
+    learning_rate: 0.0001
+    use_torch_compile: false
+    pretrained_model_path: null
+    seed: 42
+    weight_decay: 0.0
+    margin: 1.0
+    early_stopping:
+      enabled: false
+      patience: 5
+      min_delta: 1e-4
+      monitor: validation_loss
+    use_val_loss: true
+    weighted_loss: none
+    weighted_loss_scale: 0.0
+    initial_samples_per_input: 0
+    logging:
+      level: INFO
+      log_every: 10
+  active_learning:
+    active_bootstrap: false
+    active_initial_samples_per_input: 5
+    active_topk_per_matrix: 10
+    active_window_size: 0
+    active_search_space_mode: predefined
+    active_pool_size: 15000
+    active_search_space_file: ${AE_DATA}/files/39ea044dfc69-spmm_full_search_space.txt
+    active_pool_mode: resample
+    active_pool_sticky_type: execution
+    active_pool_refresh_rate: 0.4
+    active_pool_accumulate: false
+    active_pool_accumulate_subsample: true
+    active_dynamic_topk: false
+    active_topk_max: 100
+    active_pipeline: true
+    active_mini_epochs: 5
+    active_exploration_ratio: '10:5'
+    active_exploration_decay: false
+    active_exploration_decay_rate: 0.1
+    active_exploration_min_random: 0
+    active_use_speedup_stopping: true
+    active_early_stop_patience: 5
+    active_selector: hnsw
+    active_thompson_passes: 10
+    active_use_ucb_partition: false
+    active_num_partitions: 5
+    active_num_partitions_max: 8
+    active_val_mode: iterative
+    active_val_initial_samples_per_input: 20
+    active_val_topk_per_matrix: 0
+    active_adaptive_timeout_factor: 0.0
+    active_reorder_inputs: false
+    active_pin_memory: false

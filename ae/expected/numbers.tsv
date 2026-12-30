@@ -1,0 +1,136 @@
+# written by ae/compare.py --write-expected from the canonical passes; see ae/README.md
+id	value	n	ci95_lo	ci95_hi	filled	where
+halide.DT-I.collect_h	3.052933332					
+halide.DT-I.fewer	67.56756757					
+halide.DT-I.over_baseline.top1	0.8107404717	15	0.5415501968	1.126705125	0	
+halide.DT-I.over_baseline.top10	0.9130828304	15	0.7131100823	1.140196841	0	
+halide.DT-I.over_baseline.top5	0.9226263865	15	0.7164240038	1.161709325	0	
+halide.DT-I.over_retrained.top1	0.9877257734	15	0.7200284208	1.369764583	0	
+halide.DT-I.over_retrained.top10	1.108059411	15	0.8887366675	1.421691389	0	
+halide.DT-I.over_retrained.top5	1.12402934	15	0.8941758591	1.44738025	0	
+halide.DT-I.programs	740					
+halide.DT-I.rounds	35					
+halide.DT-I.share_pct	1.48					
+halide.DT-I.train_h	2.177757216					
+halide.DT-U.collect_h	2.472932569					
+halide.DT-U.fewer	67.75067751					
+halide.DT-U.over_baseline.top1	0.7866208073	15	0.5496704167	1.060534304	0	
+halide.DT-U.over_baseline.top10	0.7856877352	15	0.5502731941	1.048311624	0	
+halide.DT-U.over_baseline.top5	0.7871391974	15	0.5503753914	1.056948444	0	
+halide.DT-U.over_retrained.top1	0.9494193788	15	0.6959224835	1.310022704	0	
+halide.DT-U.over_retrained.top10	0.9445109626	15	0.6989763469	1.266467012	0	
+halide.DT-U.over_retrained.top5	0.9524743684	15	0.7032204976	1.278304402	0	
+halide.DT-U.programs	738					
+halide.DT-U.rounds	35					
+halide.DT-U.share_pct	1.476					
+halide.DT-U.train_h	1.58218794					
+halide.retrained.over_baseline.top1	0.8212021266	15	0.6315194472	0.9969196308	0	
+halide.retrained.over_baseline.top10	0.8274051958	15	0.6512422444	0.9944439588	0	
+halide.retrained.over_baseline.top5	0.819241257	15	0.6447994257	0.9862233792	0	
+sparsetir-sddmm.DT-I.fewer	2.341531647					
+sparsetir-sddmm.DT-I.hit_rate_last_pct	71.01					
+sparsetir-sddmm.DT-I.labels	34316					
+sparsetir-sddmm.DT-I.over_baseline.top1	1.00050308	715	0.9995063838	1.002144342	0	
+sparsetir-sddmm.DT-I.over_baseline.top10	0.9989534966	715	0.9985527275	0.9993230311	0	
+sparsetir-sddmm.DT-I.over_baseline.top5	0.9997664887	715	0.9994526147	1.000039661	0	
+sparsetir-sddmm.DT-I.rounds	6					
+sparsetir-sddmm.DT-I.share_pct	42.70708881					
+sparsetir-sddmm.DT-I.train_h	1.436351389					
+sparsetir-sddmm.DT-U.fewer	1.686685279					
+sparsetir-sddmm.DT-U.hit_rate_last_pct	54.72					
+sparsetir-sddmm.DT-U.labels	47639					
+sparsetir-sddmm.DT-U.over_baseline.top1	0.9986416242	715	0.9963778707	1.000761391	0	
+sparsetir-sddmm.DT-U.over_baseline.top10	0.9983191616	715	0.9977758672	0.9988422565	0	
+sparsetir-sddmm.DT-U.over_baseline.top5	0.9993596247	715	0.9988979635	0.9997741295	0	
+sparsetir-sddmm.DT-U.rounds	6					
+sparsetir-sddmm.DT-U.share_pct	59.28788331					
+sparsetir-sddmm.DT-U.train_h	1.546435					
+sparsetir-spmm.DT-I.fewer	6.589109993					
+sparsetir-spmm.DT-I.hit_rate_last_pct	69.55					
+sparsetir-spmm.DT-I.labels	41157					
+sparsetir-spmm.DT-I.over_baseline.top1	1.038530684	715	1.023443618	1.054028011	0	
+sparsetir-spmm.DT-I.over_baseline.top10	1.005337948	715	1.002220796	1.008965793	0	
+sparsetir-spmm.DT-I.over_baseline.top5	1.024980224	715	1.016295255	1.034143379	0	
+sparsetir-spmm.DT-I.rounds	7					
+sparsetir-spmm.DT-I.share_pct	15.17655648					
+sparsetir-spmm.DT-I.train_h	1.687209722					
+sparsetir-spmm.DT-U.fewer	3.998112902					
+sparsetir-spmm.DT-U.hit_rate_last_pct	23.3					
+sparsetir-spmm.DT-U.labels	67829					
+sparsetir-spmm.DT-U.over_baseline.top1	1.00347724	715	0.9932704703	1.013287591	0	
+sparsetir-spmm.DT-U.over_baseline.top10	0.998438095	715	0.9958783619	1.001106102	0	
+sparsetir-spmm.DT-U.over_baseline.top5	1.000019422	715	0.9905689943	1.009341187	0	
+sparsetir-spmm.DT-U.rounds	7					
+sparsetir-spmm.DT-U.share_pct	25.01179993					
+sparsetir-spmm.DT-U.train_h	1.900308889					
+tpugraphs.DT-I.labels	1452201					
+tpugraphs.DT-I.over_baseline.top1	1.035637275	676	1.018053417	1.056693691	0	
+tpugraphs.DT-I.over_baseline.top10	1.017401491	676	1.011553466	1.023968903	0	
+tpugraphs.DT-I.over_baseline.top5	1.019909415	676	1.013253765	1.02726803	0	
+tpugraphs.DT-I.rounds	71					
+tpugraphs.DT-I.share_pct	15.4016392					
+tpugraphs.DT-I.topk_err.top1	0.09593789923	676				
+tpugraphs.DT-I.topk_err.top10	0.01565415126	676				
+tpugraphs.DT-I.topk_err.top5	0.02625804117	676				
+tpugraphs.DT-I.total_h	15.87167389					
+tpugraphs.DT-U.labels	3772577					
+tpugraphs.DT-U.over_baseline.top1	0.9980187801	676	0.9817188853	1.016857107	0	
+tpugraphs.DT-U.over_baseline.top10	1.003887633	676	0.998033922	1.010385819	0	
+tpugraphs.DT-U.over_baseline.top5	0.9997893922	676	0.993172849	1.006982793	0	
+tpugraphs.DT-U.rounds	115					
+tpugraphs.DT-U.share_pct	40.01090056					
+tpugraphs.DT-U.topk_err.top1	0.1462449558	676				
+tpugraphs.DT-U.topk_err.top10	0.03114561128	676				
+tpugraphs.DT-U.topk_err.top5	0.04967272617	676				
+tpugraphs.DT-U.total_h	14.84432972					
+tpugraphs.baseline.labels	9428873					
+tpugraphs.baseline.rounds	254					
+tpugraphs.baseline.share_pct	100					
+tpugraphs.baseline.topk_err.top1	0.2658201174	676				
+tpugraphs.baseline.topk_err.top10	0.03732287284	676				
+tpugraphs.baseline.topk_err.top5	0.05096049457	676				
+tpugraphs.baseline.total_h	5.005292778					
+waco-sddmm.DT-I.collect_h	24.43031528					
+waco-sddmm.DT-I.fewer	27.16653083					
+waco-sddmm.DT-I.hit_rate_last_pct	37.75					
+waco-sddmm.DT-I.labels	73620					
+waco-sddmm.DT-I.over_baseline.top1	2.024052639	975	1.9369763	2.116394234	0	
+waco-sddmm.DT-I.over_baseline.top10	1.197302325	975	1.175898657	1.220853076	0	
+waco-sddmm.DT-I.over_baseline.top5	1.267923616	975	1.240263946	1.297498242	0	
+waco-sddmm.DT-I.rounds	7					
+waco-sddmm.DT-I.share_pct	3.681					
+waco-sddmm.DT-I.total_h	25.33636806					
+waco-sddmm.DT-I.train_h	0.5768227778					
+waco-sddmm.DT-U.collect_h	26.94619111					
+waco-sddmm.DT-U.fewer	24.02604423					
+waco-sddmm.DT-U.hit_rate_last_pct	0.25					
+waco-sddmm.DT-U.labels	83243					
+waco-sddmm.DT-U.over_baseline.top1	1.936312264	975	1.845361726	2.03012112	0	
+waco-sddmm.DT-U.over_baseline.top10	1.116168582	975	1.093114483	1.138630326	0	
+waco-sddmm.DT-U.over_baseline.top5	1.153648388	975	1.124447073	1.183005054	0	
+waco-sddmm.DT-U.rounds	7					
+waco-sddmm.DT-U.share_pct	4.16215					
+waco-sddmm.DT-U.total_h	27.79011278					
+waco-sddmm.DT-U.train_h	0.5871805556					
+waco-spmm.DT-I.collect_h	24.30397528					
+waco-spmm.DT-I.fewer	24.14525787					
+waco-spmm.DT-I.hit_rate_last_pct	44.75					
+waco-spmm.DT-I.labels	82832					
+waco-spmm.DT-I.over_baseline.top1	1.156508613	975	1.106007253	1.210304352	0	
+waco-spmm.DT-I.over_baseline.top10	1.108497739	975	1.073878882	1.146688912	0	
+waco-spmm.DT-I.over_baseline.top5	1.152322642	975	1.114457444	1.19367048	0	
+waco-spmm.DT-I.rounds	8					
+waco-spmm.DT-I.share_pct	4.1416					
+waco-spmm.DT-I.total_h	27.59887778					
+waco-spmm.DT-I.train_h	0.8481275					
+waco-spmm.DT-U.collect_h	30.9134625					
+waco-spmm.DT-U.fewer	21.40937945					
+waco-spmm.DT-U.hit_rate_last_pct	0.3					
+waco-spmm.DT-U.labels	93417					
+waco-spmm.DT-U.over_baseline.top1	1.249523283	975	1.201609493	1.301427193	0	
+waco-spmm.DT-U.over_baseline.top10	1.094360193	975	1.059613857	1.131386739	0	
+waco-spmm.DT-U.over_baseline.top5	1.132564282	975	1.095332038	1.172001599	0	
+waco-spmm.DT-U.rounds	8					
+waco-spmm.DT-U.share_pct	4.67085					
+waco-spmm.DT-U.total_h	32.54097611					
+waco-spmm.DT-U.train_h	1.052720278					

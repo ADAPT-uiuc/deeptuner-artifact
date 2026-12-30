@@ -1,0 +1,19 @@
+# Earlier recorded runs of the same three settings (seed 42), their last-epoch models each scored once on
+# the test programs (replay). They are not this package's models, their weights are not shipped, and no
+# tier compares against them. over_recorded_reference: a recorded run over a recorded reference run.
+arm	quantity	k	lowest	highest	count	of	n	evidence
+DT-I	topk_err	1	0.0914675593722228	0.1929297167176737	3	runs	676	replay
+DT-I	topk_err	5	0.02765135084422725	0.04785192567131708	3	runs	676	replay
+DT-I	topk_err	10	0.015406269244872768	0.026194090317392112	3	runs	676	replay
+DT-I	over_recorded_reference	1	1.020884081257335	1.0527431610841091	9	pairs	676	replay
+DT-I	over_recorded_reference	5	1.0116181960319577	1.0260320343957554	9	pairs	676	replay
+DT-I	over_recorded_reference	10	1.0062745404651732	1.019887559895358	9	pairs	676	replay
+DT-U	topk_err	1	0.13713552096528703	0.13856715304771247	2	runs	676	replay
+DT-U	topk_err	5	0.042439102459227634	0.050771070698154425	2	runs	676	replay
+DT-U	topk_err	10	0.026358289250118645	0.02763503128311238	2	runs	676	replay
+DT-U	over_recorded_reference	1	1.0028610416538917	1.0232334060370714	6	pairs	676	replay
+DT-U	over_recorded_reference	5	1.005287959635477	1.0141431784674626	6	pairs	676	replay
+DT-U	over_recorded_reference	10	1.0037765156268776	1.0100730289472988	6	pairs	676	replay
+reference	topk_err	1	0.14820062148079124	0.17304980521515925	3	runs	676	replay
+reference	topk_err	5	0.05557215344614445	0.06580361476900011	3	runs	676	replay
+reference	topk_err	10	0.03197869783582912	0.04467941155115393	3	runs	676	replay

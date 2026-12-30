@@ -1,0 +1,8 @@
+PyYAML>=6.0
+future
+
+# For cost model training (optional):
+# torch>=1.9.0
+# numpy
+# pandas
+# MinkowskiEngine>=0.5.0

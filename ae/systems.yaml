@@ -1,0 +1,247 @@
+# Each system's shipped models and what tier 1 reads for them (ae/README.md).
+version: 1
+systems:
+  sparsetir-spmm:
+    system: sparsetir
+    program: spmm
+    default: foo,fi,j,foi,fi,foo,foi,8
+    reference:
+      labels: 271188
+      counts: train
+    hnsw:
+      M: 32
+      ef_construction: 200
+      ef: 200
+      candidates: 30
+    arms:
+      DT-I:
+        run: runs/sparsetir-spmm/DT-I
+        checkpoint: final
+        config: configs/sparsetir-spmm-DT-I.yaml
+        records: true
+        train_config: configs/sparsetir-spmm-DT-I.train.yaml
+        seed: 42
+      DT-U:
+        run: runs/sparsetir-spmm/DT-U
+        checkpoint: final
+        config: configs/sparsetir-spmm-DT-U.yaml
+        records: true
+        train_config: configs/sparsetir-spmm-DT-U.train.yaml
+        seed: 42
+      baseline:
+        run: runs/sparsetir-spmm/baseline
+        checkpoint: final
+        config: configs/sparsetir-spmm-baseline.yaml
+        train_config: configs/sparsetir-spmm-baseline.train.yaml
+        seed: 42
+    smoke:
+      lists: lists/a2bd7f9798ef
+      rounds: 2
+  sparsetir-sddmm:
+    system: sparsetir
+    program: sddmm
+    default: False,True,True,1,32,2,1,1
+    reference:
+      labels: 80352
+      counts: train
+    hnsw:
+      M: 32
+      ef_construction: 200
+      ef: 200
+      candidates: 30
+    arms:
+      DT-I:
+        run: runs/sparsetir-sddmm/DT-I
+        checkpoint: final
+        config: configs/sparsetir-sddmm-DT-I.yaml
+        records: true
+        train_config: configs/sparsetir-sddmm-DT-I.train.yaml
+        seed: 42
+      DT-U:
+        run: runs/sparsetir-sddmm/DT-U
+        checkpoint: final
+        config: configs/sparsetir-sddmm-DT-U.yaml
+        records: true
+        train_config: configs/sparsetir-sddmm-DT-U.train.yaml
+        seed: 42
+      baseline:
+        run: runs/sparsetir-sddmm/baseline
+        checkpoint: final
+        config: configs/sparsetir-sddmm-baseline.yaml
+        train_config: configs/sparsetir-sddmm-baseline.train.yaml
+        seed: 42
+    smoke:
+      lists: lists/a2bd7f9798ef
+      rounds: 2
+  waco-spmm:
+    system: waco
+    program: spmm
+    default: FixedCSR
+    reference:
+      labels: 2000000
+      counts: all
+    full_tolerance_pct: 5
+    arms:
+      DT-I:
+        run: runs/waco-spmm/DT-I
+        checkpoint: final
+        config: configs/waco-spmm-DT-I.yaml
+        recorded: evals/waco-spmm/DT-I.sqlite:matched-20261225T021722-9b861b3e
+        records: true
+        train_config: configs/waco-spmm-DT-I.train.yaml
+        seed: 42
+      DT-U:
+        run: runs/waco-spmm/DT-U
+        checkpoint: final
+        config: configs/waco-spmm-DT-U.yaml
+        recorded: evals/waco-spmm/DT-U.sqlite:matched-20261225T073442-d3f33afd
+        records: true
+        train_config: configs/waco-spmm-DT-U.train.yaml
+        seed: 42
+      baseline:
+        run: runs/waco-spmm/baseline
+        checkpoint: final
+        config: configs/waco-spmm-baseline.yaml
+        recorded: evals/waco-spmm/baseline.sqlite:matched-20261225T125418-e5ee01a8
+    smoke:
+      lists: lists/d1e829f483d4
+      rounds: 2
+    tier3:
+      lists: lists/92be00740fac
+      schedules: tier3/waco-spmm/schedules/SpMM
+      schedule_files: 23234
+      train_config: configs/waco-spmm-baseline.tier3.yaml
+  waco-sddmm:
+    system: waco
+    program: sddmm
+    default: FixedCSR
+    reference:
+      labels: 2000000
+      counts: all
+    full_tolerance_pct: 5
+    arms:
+      DT-I:
+        run: runs/waco-sddmm/DT-I
+        checkpoint: final
+        config: configs/waco-sddmm-DT-I.yaml
+        recorded: evals/waco-sddmm/DT-I.sqlite:matched-20261224T133136-434a8031
+        records: true
+        train_config: configs/waco-sddmm-DT-I.train.yaml
+        seed: 42
+      DT-U:
+        run: runs/waco-sddmm/DT-U
+        checkpoint: final
+        config: configs/waco-sddmm-DT-U.yaml
+        recorded: evals/waco-sddmm/DT-U.sqlite:matched-20261226T040205-be0d1816
+        records: true
+        train_config: configs/waco-sddmm-DT-U.train.yaml
+        seed: 42
+      baseline:
+        run: runs/waco-sddmm/baseline
+        checkpoint: final
+        config: configs/waco-sddmm-baseline.yaml
+        recorded: evals/waco-sddmm/baseline.sqlite:matched-20261226T142645-97f49cef
+    smoke:
+      lists: lists/d1e829f483d4
+      rounds: 2
+    tier3:
+      lists: lists/582604c44789
+      schedules: tier3/waco-sddmm/schedules/SDDMM
+      schedule_files: 23234
+      train_config: configs/waco-sddmm-baseline.tier3.yaml
+  tpugraphs:
+    system: tpugraphs
+    reference:
+      labels: 9428873
+    eval:
+      db: evals/tpugraphs/eval.sqlite
+      tolerance_pct: 0.016
+    tier2_tolerance_pct:
+      speedup: 2.6
+      error: 110
+      data: 67
+    arms:
+      baseline:
+        run: runs/tpugraphs/baseline
+        weights: weights/tpugraphs/baseline.pth
+        recorded: replay-topk-20261228T120417-3aa76cb6
+        records: true
+      DT-I:
+        run: runs/tpugraphs/DT-I
+        weights: weights/tpugraphs/DT-I.pth
+        recorded: replay-topk-20261228T120504-e79c8f32
+        records: true
+      DT-U:
+        run: runs/tpugraphs/DT-U
+        weights: weights/tpugraphs/DT-U.pth
+        recorded: replay-topk-20261228T120547-87469fa5
+        records: true
+  halide:
+    system: halide
+    default: shipped Adams2019 weights
+    reference:
+      programs: 50000
+    apps:
+      trials: 10
+      tolerance_pct: 5
+      sessions:
+        session-1:
+          db: evals/halide/session-1.sqlite
+        session-2:
+          db: evals/halide/session-2.sqlite
+      shipped:
+        session-1:
+        - session: session-1
+          eval_id: app-eval-20261224T103147-1cb7ac23
+          name: halideAdams2019
+        - session: session-1
+          eval_id: app-eval-20261224T133236-fdd03b9a
+          name: halideAdams2019
+        session-2:
+        - session: session-2
+          eval_id: app-eval-20261224T141852-6964d1d2
+          name: halideAdams2019
+        - session: session-2
+          eval_id: app-eval-20261224T214932-020a60c3
+          name: halideAdams2019
+    models:
+      retrained:
+        arm: baseline
+        weights: weights/halide/retrained.pt
+        sha256: 8c82521652e851eaf8fd1afb21ade4ddfd6c001df415800a018bf8920aad3be8
+        recorded_sha256: 41bf4d3bfde2ccbd82eafe0d34851e55b901b36d653ad98bbc24446acdc38835
+        recorded:
+        - session: session-2
+          eval_id: app-eval-20261224T150250-8fdc77fe
+          name: RetrainedAdams2019
+      DT-I:
+        arm: DT-I
+        weights: weights/halide/DT-I.pt
+        sha256: aa00cbee9afe6664f5d5c5fd04e311c334843743d6572b76aa2e30910ceac806
+        recorded_sha256: 991c0b787eb0c4cac985fbbda3c5d5403dacbcde11dead0a9882600959928cd4
+        recorded:
+        - session: session-1
+          eval_id: app-eval-20261224T120208-f7bda9fa
+          name: DTIseed44b
+        - session: session-2
+          eval_id: app-eval-20261224T185009-45c87d8b
+          name: DTIseed44b
+        run: runs/halide/DT-I
+        records: true
+      DT-U:
+        arm: DT-U
+        weights: weights/halide/DT-U.pt
+        sha256: d31583a9ef4c096364ce2087d2b55402382b702ff1be71bfcd839111746de539
+        recorded_sha256: 484be1d22a00a183bed26ed1026f09e075478dd337b78fe81f726edc54e9b2ef
+        recorded:
+        - session: session-1
+          eval_id: app-eval-20261224T124711-cd806ed6
+          name: DTUseed44b
+        - session: session-2
+          eval_id: app-eval-20261224T193455-c4b5b465
+          name: DTUseed44b
+        run: runs/halide/DT-U
+        records: true
+    train_configs:
+      DT-I: configs/halide-DT-I.train.yaml
+      DT-U: configs/halide-DT-U.train.yaml

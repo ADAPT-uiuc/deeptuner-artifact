@@ -1,0 +1,40 @@
+# The DT-I arm: each round, per program, 10 nearest configurations in an HNSW index plus 5 uniform ones.
+system:
+  name: tpugraphs
+
+tpugraphs:
+  paths:
+    train_dir: ${TPUGRAPHS_DATA}/tile/xla_dedup/train
+    val_dir: ${TPUGRAPHS_DATA}/tile/xla_dedup/valid
+    test_dir: ${TPUGRAPHS_DATA}/tile/xla_dedup/test
+    output: ${DEEPTUNER_RUNS}/tpugraphs/hnsw_5_10_10
+  training:
+    epochs: 500
+    lr: 0.001
+    device: cuda
+    seed: 42
+    mini_epochs: 10
+    accumulation_steps: 128
+    grad_clip: 1.0
+    list_mle_weight: 1.0
+    mse_weight: 0.02
+    pairwise_hinge_weight: 0.0
+    graph_batch_size: 16
+    use_compile: false
+    skew_threshold: 1.0
+    eval_topks: null        # 1 5 10
+  selection:
+    selector: hnsw
+    k_exploit: 10
+    k_explore: 5
+    epsilon_start: 1.0
+    epsilon_end: 0.1
+    epsilon_decay_epochs: 20
+    ucb_c: 1.0
+    sa_t_start: 1.0
+    sa_t_end: 0.01
+    sa_decay_epochs: 50
+    sa_n_proposals: 5
+    hnsw_m: 16
+    hnsw_ef_construction: 200
+    hnsw_ef_query: 50
